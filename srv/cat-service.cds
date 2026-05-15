@@ -20,4 +20,5 @@ service CatalogService {
     action login(email:String, password:String) returns String;
 
     action orderBook(bookID: UUID, amount: Integer) returns my.orderBook;
+    action cleanupOldBooks() returns String;
 }

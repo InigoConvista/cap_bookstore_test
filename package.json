@@ -6,10 +6,13 @@
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
-    "@sap/cds": "^9.2.1",
-    "express": "^4",
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9.9.1",
+    "@sap/cds-dk": "^9.9.1",
+    "@sap/xssec": "^4",
     "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.2",
+    "express": "^4",
     "jsonwebtoken": "^9.0.2"
   },
   "engines": {
@@ -17,10 +20,12 @@
   },
   "devDependencies": {
     "@cap-js/cds-types": "^0.13.0",
-    "@cap-js/sqlite": "^2"
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "mbt": "^1.2.49"
   },
   "scripts": {
-    "start": "cds serve server.js"
+    "start": "node node_modules/@sap/cds/bin/serve.js server.js"
   },
   "type": "module",
   "cds": {
@@ -33,6 +38,28 @@
       },
       "auth": {
         "implementation": "./srv/auth.js"
+      },
+      "[production]": {
+        "db": {
+          "kind": "hana"
+        },
+        "auth": {
+          "kind": "basic",
+          "users": {
+            "admin": {
+              "password": "admin123",
+              "roles": [
+                "admin",
+                "reader"
+              ]
+            }
+          }
+        },
+        "requires": {
+          "auth": {
+            "kind": "basic"
+          }
+        }
       }
     }
   }

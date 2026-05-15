@@ -106,4 +106,9 @@ export default (srv) => {
         return book ? book.stock > 0 : 'no stock available';
     })
 
+    srv.on('cleanupOldBooks', async () => {
+    await DELETE.from('my.bookshop.Books').where(`ID in ('111','222','333')`);
+    return 'Deleted';
+});
+
 }

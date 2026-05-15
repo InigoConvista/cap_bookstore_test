@@ -1,4 +1,4 @@
-ID,title,author_ID,stock
-111,Clean Code,a1,5
-222,Domain Driven Design,a2,0
-333,Refactoring,a3,10
+ID,title,stock,genre,price_amount,price_currency
+7d6a4e2c-1b3f-4a5d-8e9f-0c1d2e3f4a5b,Clean Code,5,3,29.99,EUR
+8e7b5f3d-2c4a-5b6e-9f0a-1d2e3f4a5b6c,Domain Driven Design,0,3,34.99,EUR
+9f8c6a4e-3d5b-6c7f-0a1b-2e3f4a5b6c7d,Refactoring,10,3,27.99,EUR

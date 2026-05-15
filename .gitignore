@@ -8,6 +8,8 @@ default-*.json
 gen/
 node_modules/
 target/
+.env
+.env.*
 
 # Web IDE, App Studio
 .che/
